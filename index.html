@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundprint — Find your frequency</title>
+<meta name="description" content="Discover your musical personality and explore the connections between genres.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9fa30'/%3E%3Cpath d='M13 32h6l5-12 8 25 8-29 5 16h6' fill='none' stroke='%23171717' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+/* Identita grafica e layout responsive */
+:root{--paper:#f5f3eb;--ink:#171817;--lime:#cafa36;--muted:#65665f;--line:#c7c7bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}button,a{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #6c7417;outline-offset:5px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid var(--line);gap:20px}.brand{font-weight:900;letter-spacing:-.08em;font-size:26px;text-decoration:none}.brand i{font-style:normal;color:#627000}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:bold}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+main section{padding:80px 6%;scroll-margin-top:20px}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}.hero{min-height:75vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;overflow:hidden}.hero h1{font-size:clamp(54px,8.6vw,142px);letter-spacing:-.09em;line-height:.86;margin:22px 0;overflow-wrap:anywhere}.hero p{font-size:20px;max-width:470px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--ink);padding:13px 20px;text-decoration:none;font-weight:bold;background:transparent;color:var(--ink);transition:transform .2s,background .2s}.btn:hover{transform:translateY(-3px);background:#dddcd3}.primary{background:var(--lime)}.primary:hover{background:#b4e327}.art{position:relative;min-height:350px;display:grid;place-items:center}.art svg{width:100%;max-width:530px;overflow:visible}.wave{transform-origin:50% 50%;animation:pulse 7s ease-in-out infinite alternate}.wave:nth-child(2n){animation-delay:-3s}.orbit{animation:drift 5s ease-in-out infinite alternate;transform-origin:center}.orbit:nth-of-type(even){animation-delay:-2s}@keyframes pulse{to{transform:scaleX(.86) scaleY(1.09)}}@keyframes drift{to{transform:translate(8px,-11px)}}.art small{position:absolute;bottom:0;right:0;font-size:11px;letter-spacing:.12em}
+.strip{padding:17px 6%;background:var(--ink);color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:.15em;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}.section-top p{max-width:480px;margin:0;color:var(--muted)}h2{font-size:clamp(38px,6vw,80px);letter-spacing:-.075em;line-height:1;margin:10px 0}h3{margin:0;font-size:24px;letter-spacing:-.035em}.quiz-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start}.panel{border:1px solid var(--ink);padding:30px}.intro-panel{background:var(--lime);min-height:240px}.intro-panel p{max-width:320px}.question{font-size:clamp(24px,3vw,40px);line-height:1.15;letter-spacing:-.04em;margin:22px 0}.progress{height:5px;background:#d8d8cf}.progress div{height:100%;background:var(--ink);width:0;transition:width .25s}.options{display:grid;gap:9px}.option{display:flex;text-align:left;justify-content:space-between;align-items:center;border:1px solid var(--line);background:transparent;padding:14px 16px;transition:background .15s}.option:hover{background:var(--lime);border-color:var(--ink)}.quiz-footer{display:flex;justify-content:space-between;margin-top:20px;align-items:center}.quiet{border:0;background:transparent;text-decoration:underline;padding:10px;font-weight:bold}.quiet:disabled{opacity:.35;cursor:default}
+.result{background:var(--ink);color:var(--paper)}.result .section-top p{color:#c7c7bd}.result .panel{border-color:#66685d}.result .btn{color:var(--paper);border-color:var(--paper)}.result .primary{color:var(--ink);border-color:var(--lime)}.result .btn:hover{color:var(--ink)}.profile-banner{display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:center;background:var(--lime);color:var(--ink);padding:30px;margin-bottom:24px}.profile-banner h3{font-size:clamp(34px,6vw,70px)}.profile-mark{display:grid;place-items:center}.profile-mark svg{width:100%;max-width:180px}.artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 35px}.artist{border:1px solid #77786e;padding:18px;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s,color .2s}.artist:hover{background:var(--lime);color:var(--ink)}.artist span{font-size:12px}.artist strong{font-size:18px}
+.explore-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}.genre-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.genre{border:1px solid var(--line);background:transparent;padding:8px 13px}.genre:hover,.genre.active{background:var(--lime);border-color:var(--ink)}.map{position:relative;min-height:370px;background:#e8e7dd;border:1px solid var(--line);overflow:hidden}.map svg{width:100%;height:100%;position:absolute;inset:0}.node{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--ink);border-radius:50%;background:var(--paper);width:94px;height:94px;padding:8px;font-size:12px;font-weight:bold;line-height:1.15;transition:background .2s}.node:hover,.node.central{background:var(--lime)}.node.central{width:112px;height:112px}.node:not(.central){animation:nodefloat 5s ease-in-out infinite alternate}@keyframes nodefloat{to{transform:translate(-50%,calc(-50% - 5px))}}.detail p{color:var(--muted)}.detail .artist-grid{grid-template-columns:1fr}.detail .artist{border-color:var(--line)}.genre-reason{font-size:14px;border-top:1px solid var(--line);padding:12px 0;margin:0}.genre-reason strong{display:block;color:var(--ink)}.about{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:35px}.about p{max-width:650px;font-size:18px}footer{background:var(--ink);color:var(--paper);padding:25px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}.hidden{display:none!important}.status{font-size:13px;min-height:20px}
+@media(max-width:780px){header{align-items:flex-start;flex-direction:column}nav{gap:15px}main section{padding:52px 5%}.hero,.quiz-layout,.explore-grid,.about{grid-template-columns:1fr}.hero{min-height:auto}.art{min-height:270px}.hero h1{font-size:clamp(52px,12vw,100px)}.panel{padding:22px}.artist-grid{grid-template-columns:repeat(2,1fr)}.profile-banner{grid-template-columns:1fr 95px;padding:20px}.map{min-height:340px}.node{width:78px;height:78px;font-size:11px}.node.central{width:94px;height:94px}}
+@media(max-width:420px){.artist-grid{grid-template-columns:1fr}.profile-banner{grid-template-columns:1fr}.profile-mark{display:none}.node{width:68px;height:68px}.node.central{width:86px;height:86px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Impronta musicale: la navigazione dei profili diventa parte del simbolo. */
+.hero{grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px)}.hero h1{font-size:clamp(52px,7.8vw,125px)}
+.print-art{min-width:0;align-self:center}.print-meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.13em;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:10px}.print-art svg{width:100%;height:auto;display:block;overflow:visible}.print-zone{cursor:pointer;outline:none}.print-zone .ridge{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;fill:none;transition:stroke .25s,stroke-width .25s,transform .25s;transform-origin:250px 208px}.print-zone .zone-hit{fill:transparent;stroke:none}.print-zone text{fill:var(--ink);font-weight:bold;font-size:13px;letter-spacing:.01em}.print-zone .zone-dot{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}.print-zone.is-active .ridge,.print-zone:hover .ridge,.print-zone:focus-visible .ridge{stroke:#769700;stroke-width:3.4;transform:scale(1.035)}.print-zone.is-active .zone-dot,.print-zone:hover .zone-dot,.print-zone:focus-visible .zone-dot{fill:var(--lime)}.print-zone:focus-visible .zone-dot{stroke-width:3}.print-center{font-size:11px;letter-spacing:.13em;fill:var(--muted);font-weight:bold;pointer-events:none}
+.print-preview{border-top:1px solid var(--line);padding-top:14px;min-height:145px}.print-preview h3{font-size:25px;margin:0 0 3px}.print-preview p{font-size:14px;color:var(--muted);margin:0 0 9px}.print-artists{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;font-weight:bold}.print-artists a:hover{color:#627000}.print-hint{font-size:11px;letter-spacing:.08em;margin:8px 0 0;color:var(--muted)}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(52px,12vw,100px)}.print-art{margin-top:24px}.print-preview{min-height:130px}}
+/* La scheda non cambia altezza quando cambia il profilo: il titolo resta fermo. */
+.print-preview{height:190px;min-height:0}.print-preview h3{line-height:1.2}.print-preview p{line-height:1.5}.print-artists{min-height:32px}
+.print-zone .ridge{transform-box:view-box}
+.print-zone.is-active .ridge,.print-zone:hover .ridge,.print-zone:focus-visible .ridge{transform:scale(.987);stroke-width:3}
+.print-zone .zone-dot,.print-zone .zone-ripple{transform-box:fill-box;transform-origin:center}
+.print-zone .zone-dot{transition:fill .2s,transform .28s cubic-bezier(.2,.8,.2,1.3)}
+.print-zone .zone-ripple{fill:none;stroke:#769700;stroke-width:1.2;opacity:0;pointer-events:none}
+.print-zone.is-active .zone-dot,.print-zone:hover .zone-dot,.print-zone:focus-visible .zone-dot{transform:scale(1.16)}
+.print-zone.is-active .zone-ripple,.print-zone:hover .zone-ripple,.print-zone:focus-visible .zone-ripple{animation:printRipple 1.5s ease-out infinite}
+@keyframes printRipple{0%{opacity:.55;transform:scale(.8)}100%{opacity:0;transform:scale(1.48)}}
+@media(max-width:780px){.print-preview{height:190px;min-height:0}}
+@media(max-width:420px){.print-preview{height:220px}}
+</style>
+</head>
+<body>
+<!-- Navigazione e introduzione -->
+<header><a class="brand" href="#home">soundprint<i>.</i></a><nav aria-label="Main navigation"><a href="#dna">Music DNA</a><a href="#result">Your Soundprint</a><a href="#explore">Explore</a><a href="#about">About</a></nav></header>
+<main>
+<section class="hero" id="home">
+<div><div class="eyebrow">01 / An experiment in listening</div><h1>Find your<br>frequency.</h1><p>Your taste is just the beginning. Discover your musical personality and follow the connections to sounds you haven't heard yet.</p><div class="actions"><a class="btn primary" href="#dna">Find your Soundprint &rarr;</a><a class="btn" href="#explore">Explore the sound</a></div></div>
+<div class="print-art">
+<div class="print-meta"><span>FIG. 01 / THE LISTENING SPECTRUM</span><span>06 IDENTITIES</span></div>
+<svg id="hero-print" viewBox="0 0 500 425" role="group" aria-label="Interactive musical fingerprint. Select one of six listening personalities."></svg>
+<div class="print-preview" id="print-preview" aria-live="polite"><div class="eyebrow">Explore the listening spectrum</div><h3 id="print-name">Six ways to listen.</h3><p id="print-description">Select a region of the fingerprint to uncover a musical identity.</p><div class="print-artists" id="print-artists"></div></div>
+<p class="print-hint">HOVER TO EXPLORE / SELECT TO DISCOVER</p></div>
+</section>
+<div class="strip"><span>NO ALGORITHMIC ECHO CHAMBERS.</span><span>6 PROFILES / 8 QUESTIONS / ENDLESS CONNECTIONS</span></div>
+<!-- Quiz: le risposte aggiornano i punteggi dei profili -->
+<section id="dna"><div class="section-top"><div><div class="eyebrow">02 / The experiment</div><h2>Music DNA.</h2></div><p>Eight quick choices. No right answers. Find out what draws you to music.</p></div><div class="quiz-layout"><div class="panel intro-panel"><div class="eyebrow">The listening test</div><h3>What makes a song yours?</h3><p>Think about how you listen, not just what is already in your playlists.</p><p><strong>~2 minutes · 8 questions</strong></p><button class="btn" id="restart">Start over &#8635;</button></div><div class="panel" id="quiz-panel"><div class="eyebrow" id="counter"></div><div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div><h3 class="question" id="question"></h3><div class="options" id="options"></div><div class="quiz-footer"><button class="quiet" id="back">Previous</button><span class="eyebrow">Choose one answer</span></div></div></div></section>
+<section class="result" id="result"><div class="section-top"><div><div class="eyebrow">03 / Your identity</div><h2>Your Soundprint.</h2></div><p>A starting point, not a label. Follow your instincts and then challenge them.</p></div><div id="empty-result" class="panel"><h3>Your profile is waiting.</h3><p>Complete the quiz to unlock your personalized discoveries.</p><a class="btn primary" href="#dna">Take the quiz &rarr;</a></div><div id="profile-result" class="hidden" aria-live="polite"><div class="profile-banner"><div><div class="eyebrow">Your listening personality</div><h3 id="profile-name"></h3><p id="profile-description"></p></div><div class="profile-mark" id="profile-mark"></div></div><h3>In your frequency</h3><p>Artists that speak your musical language.</p><div class="artist-grid" id="matches"></div><h3>Beyond your frequency</h3><p>Unexpected artists with something in common with your taste.</p><div class="artist-grid" id="beyond"></div><div class="actions"><button class="btn primary" id="share">Share your Soundprint</button><a class="btn" id="explore-profile" href="#explore">Explore your connections &rarr;</a></div><p class="status" id="share-status" role="status"></p></div></section>
+<!-- Mappa: i collegamenti cambiano quando si seleziona un genere -->
+<section id="explore"><div class="section-top"><div><div class="eyebrow">04 / A musical atlas</div><h2>Sound is connected.</h2></div><p>Pick a genre, then follow its connections. Musical boundaries are more porous than they seem.</p></div><div class="genre-list" id="genre-list" aria-label="Choose a genre"></div><div class="explore-grid"><div class="map" id="map" aria-label="Interactive genre connections"></div><div class="panel detail" id="genre-detail"></div></div></section>
+<section class="about" id="about"><div><div class="eyebrow">05 / About</div><h2>Listen differently.</h2></div><div><p>Soundprint is an independent music discovery experiment. It connects your listening habits with musical traditions across rock, pop, metal, jazz, classical, electronic music and more.</p><p>Recommendations are hand-selected, not generated from your personal listening data. No account is needed. The profiles are playful interpretations, not a scientific personality test.</p><p>All illustrations are original vector shapes. Music links open Spotify; no recordings are hosted here.</p></div></section>
+</main><footer><strong>soundprint.</strong><span>Made for curious ears.</span><a href="#home">Back to top &uarr;</a></footer>
+<script>
+// Dati: ogni profilo contiene una descrizione, artisti affini e scoperte inattese.
+const profiles={
+ dreamer:{name:"The Dreamer",description:"You gravitate toward atmosphere, vulnerability and melodies that linger long after the song ends.",artists:["Frank Ocean","Radiohead","Beach House","Sade","Cocteau Twins","Nick Drake"],beyond:["Claude Debussy","Nujabes","Sigur Rós"],genre:"Ambient",shape:3},
+ rebel:{name:"The Rebel",description:"You want music that challenges you: raw energy, loud textures and a refusal to follow the rules.",artists:["Nirvana","Metallica","Rage Against the Machine","The Clash","System of a Down","Death Grips"],beyond:["John Coltrane","The Prodigy","Nina Simone"],genre:"Rock",shape:9},
+ groover:{name:"The Groover",description:"Rhythm is your compass. You connect with basslines, syncopation and songs that make your body move.",artists:["Daft Punk","Jamiroquai","Anderson .Paak","Stevie Wonder","Fela Kuti","Parliament"],beyond:["Celia Cruz","J Dilla","Tony Allen"],genre:"Funk",shape:6},
+ storyteller:{name:"The Storyteller",description:"You listen for words, meaning and the human experiences hidden inside a song.",artists:["Bob Dylan","Kendrick Lamar","Leonard Cohen","Joni Mitchell","Little Simz","Tracy Chapman"],beyond:["Johnny Cash","Fabrizio De André","Nina Simone"],genre:"Hip-hop",shape:4},
+ explorer:{name:"The Explorer",description:"You enjoy music that surprises you, bends genres and reveals something unexpected with each listen.",artists:["Björk","Aphex Twin","Gorillaz","Flying Lotus","Arca","Talking Heads"],beyond:["Sun Ra","Steve Reich","Os Mutantes"],genre:"Electronic",shape:11},
+ purist:{name:"The Purist",description:"You notice the craft: harmony, technique, arrangement and the conversation between instruments.",artists:["Miles Davis","Johann Sebastian Bach","Herbie Hancock","Bill Evans","Antonio Vivaldi","Esperanza Spalding"],beyond:["Animals as Leaders","Astor Piazzolla","Ryuichi Sakamoto"],genre:"Jazz",shape:7}
+};
+// Ogni opzione assegna due punti al profilo principale e uno a quello secondario.
+const questions=[
+["What catches your ear first?",[["A beautiful melody","dreamer","purist"],["A powerful riff","rebel","explorer"],["An irresistible rhythm","groover","rebel"],["A meaningful lyric","storyteller","dreamer"],["An unfamiliar sound","explorer","purist"],["The way instruments interact","purist","groover"]]],
+["What do you want from music after a long day?",[["Escape into another world","dreamer","explorer"],["Release my energy","rebel","groover"],["Move and feel alive","groover","rebel"],["Feel understood","storyteller","dreamer"],["Discover something strange","explorer","purist"],["Focus on something intricate","purist","storyteller"]]],
+["Which live show would you choose?",[["An intimate, atmospheric set","dreamer","storyteller"],["A loud underground gig","rebel","explorer"],["A dance floor with a live band","groover","explorer"],["A singer sharing personal stories","storyteller","purist"],["An experimental performance","explorer","rebel"],["A virtuoso instrumental concert","purist","groover"]]],
+["What makes you replay a track?",[["The emotion it creates","dreamer","storyteller"],["The intensity of its sound","rebel","groover"],["The bass and drums","groover","purist"],["A line I cannot forget","storyteller","dreamer"],["Details I missed the first time","explorer","purist"],["The composition and playing","purist","explorer"]]],
+["Choose a listening setting.",[["Late-night headphones","dreamer","explorer"],["A crowded concert","rebel","groover"],["A party with friends","groover","rebel"],["Alone, paying attention to words","storyteller","dreamer"],["A record shop full of unknown albums","explorer","storyteller"],["A quiet room with great acoustics","purist","dreamer"]]],
+["What kind of production excites you?",[["Soft, layered textures","dreamer","purist"],["Raw, distorted sounds","rebel","explorer"],["Punchy beats","groover","rebel"],["A clear voice and simple backing","storyteller","purist"],["Unpredictable electronic sounds","explorer","dreamer"],["Detailed instrumental arrangements","purist","groover"]]],
+["How do you discover new music?",[["Follow moods and feelings","dreamer","storyteller"],["Look for underground scenes","rebel","explorer"],["Follow rhythms and playlists","groover","explorer"],["Find artists with something to say","storyteller","rebel"],["Jump between unfamiliar genres","explorer","dreamer"],["Follow musicians and their influences","purist","storyteller"]]],
+["Which word best describes your ideal music?",[["Immersive","dreamer","explorer"],["Fearless","rebel","storyteller"],["Rhythmic","groover","purist"],["Honest","storyteller","dreamer"],["Unexpected","explorer","rebel"],["Masterful","purist","groover"]]]
+];
+let answers=[],step=0,currentProfile=null;
+const $=id=>document.getElementById(id);
+function renderQuestion(){
+ const q=questions[step];$("counter").textContent="Question "+(step+1)+" / "+questions.length;
+ const percent=Math.round(step/questions.length*100);$("bar").style.width=percent+"%";$("bar").parentElement.setAttribute("aria-valuenow",percent);
+ $("question").textContent=q[0];$("options").replaceChildren();
+ // I pulsanti vengono creati dinamicamente a partire dalle risposte della domanda.
+ q[1].forEach((choice,i)=>{const b=document.createElement("button");b.className="option";b.textContent=choice[0]+"  →";b.onclick=()=>{answers[step]=i;step++;if(step===questions.length){finishQuiz()}else renderQuestion()};$("options").append(b)});
+ $("back").disabled=step===0;
+}
+function finishQuiz(){
+ const scores=Object.fromEntries(Object.keys(profiles).map(key=>[key,0]));
+ const mainScores={...scores};
+ answers.forEach((choice,i)=>{const a=questions[i][1][choice];scores[a[1]]+=2;scores[a[2]]++;mainScores[a[1]]++});
+ const winner=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]||mainScores[b]-mainScores[a]||Number(questions[7][1][answers[7]][1]===b)-Number(questions[7][1][answers[7]][1]===a))[0];
+ $("bar").style.width="100%";$("bar").parentElement.setAttribute("aria-valuenow","100");$("counter").textContent="Complete / 8";$("question").textContent="Your Soundprint is ready."; $("options").replaceChildren();const link=document.createElement("a");link.className="btn primary";link.href="#result";link.textContent="See your result →";$("options").append(link);showProfile(winner);$("result").scrollIntoView();
+}
+function artistLink(name){const a=document.createElement("a");a.className="artist";a.href="https://open.spotify.com/search/"+encodeURIComponent(name);a.target="_blank";a.rel="noopener noreferrer";const strong=document.createElement("strong");strong.textContent=name;const s=document.createElement("span");s.textContent="Spotify ↗";a.append(strong,s);return a}
+function showProfile(key){
+ const p=profiles[key];if(!p)return;currentProfile=key;$("empty-result").classList.add("hidden");$("profile-result").classList.remove("hidden");$("profile-name").textContent=p.name;$("profile-description").textContent=p.description;
+ $("matches").replaceChildren(...p.artists.map(artistLink));$("beyond").replaceChildren(...p.beyond.map(artistLink));
+ $("profile-mark").replaceChildren(makeProfilePrint(p.shape));$("explore-profile").onclick=()=>selectGenre(p.genre);selectGenre(p.genre);
+}
+$("back").onclick=()=>{step=Math.max(0,step-1);answers=answers.slice(0,step);renderQuestion()};$("restart").onclick=()=>{step=0;answers=[];renderQuestion()};
+$("share").onclick=async()=>{const p=profiles[currentProfile];const url=new URL(location.href);url.searchParams.set("profile",currentProfile);url.hash="result";const msg="My Soundprint is "+p.name+"! Discover yours. "+url.href;try{if(navigator.share){await navigator.share({title:"Soundprint",text:"My Soundprint is "+p.name+"!",url:url.href})}else if(navigator.clipboard&&location.protocol!=="file:"){await navigator.clipboard.writeText(msg);$("share-status").textContent="Copied. Share it with your friends!"}else{$("share-status").textContent=msg}}catch(e){if(e.name!=="AbortError")$("share-status").textContent=msg}};
+// Atlante: collegamenti editoriali basati su influenze, strumenti e ritmi condivisi.
+const genres={
+ "Rock":{desc:"Guitar-driven music shaped by blues, rhythm and rebellion.",artists:["Led Zeppelin","The Beatles","Radiohead"],links:{"Blues":"The blues scale and guitar traditions helped shape rock.","Metal":"Heavy riffs and amplified guitars connect the two.","Punk":"Raw energy and direct songwriting.","Indie":"Independent approaches to rock songwriting."}},
+ "Pop":{desc:"Accessible melodies and memorable hooks, constantly borrowing from other genres.",artists:["Madonna","Prince","Billie Eilish"],links:{"R&B":"Vocal phrasing and modern pop production.","Electronic":"Synthesizers and dance-oriented production.","Rock":"Shared songwriting structures and hooks.","Hip-hop":"Rap features and beat-driven production."}},
+ "Hip-hop":{desc:"Rap, beats, sampling and storytelling rooted in a rich musical culture.",artists:["A Tribe Called Quest","Kendrick Lamar","Nas"],links:{"Jazz":"Sampling, improvisation and rhythmic ideas.","Funk":"Breakbeats and basslines.","Soul":"Vocal samples and emotional expression.","R&B":"Shared vocal styles and production."}},
+ "Jazz":{desc:"Improvisation, expressive timing and a wide harmonic vocabulary.",artists:["Miles Davis","Ella Fitzgerald","John Coltrane"],links:{"Blues":"Blues forms and expressive phrasing.","Funk":"Syncopation and jazz-funk fusion.","Hip-hop":"Jazz samples and live improvisation.","Classical":"Harmony and compositional techniques."}},
+ "Classical":{desc:"A broad tradition of composed music spanning centuries and styles.",artists:["Johann Sebastian Bach","Claude Debussy","Igor Stravinsky"],links:{"Jazz":"Harmony and instrumental technique.","Ambient":"Texture, repetition and atmosphere.","Electronic":"Modern composition and sound experimentation.","Metal":"Virtuosity and dramatic compositions."}},
+ "Electronic":{desc:"Music made with electronic instruments, production and sound design.",artists:["Kraftwerk","Aphex Twin","Daft Punk"],links:{"Ambient":"Shared soundscapes and electronic textures.","Pop":"Synths and production techniques.","House":"Dance music built from electronic rhythms.","Hip-hop":"Beat-making and sampling."}},
+ "Metal":{desc:"Heavy guitar riffs, dramatic dynamics and powerful performances.",artists:["Black Sabbath","Metallica","Gojira"],links:{"Rock":"The hard rock roots of heavy metal.","Punk":"Speed and aggressive aesthetics.","Classical":"Complex arrangements and virtuosity.","Blues":"Early metal's blues-rock foundations."}},
+ "Blues":{desc:"Expressive vocals, guitar phrasing and recurring harmonic patterns.",artists:["B.B. King","Muddy Waters","Etta James"],links:{"Rock":"Blues-derived riffs and chord progressions.","Jazz":"Blues forms are central to jazz.","Soul":"Expressive vocals and emotional depth.","Country":"Shared guitar traditions and storytelling."}},
+ "Soul":{desc:"Expressive singing and rich rhythms emerging from gospel and R&B traditions.",artists:["Aretha Franklin","Marvin Gaye","Otis Redding"],links:{"R&B":"Vocal performance and rhythm.","Funk":"Groove and bass-driven arrangements.","Gospel":"Powerful vocal traditions.","Hip-hop":"Samples and emotional themes."}},
+ "Funk":{desc:"Syncopated rhythms, basslines and a focus on the groove.",artists:["James Brown","Parliament","Sly and the Family Stone"],links:{"Soul":"Shared roots and expressive vocals.","Hip-hop":"Classic breakbeats and samples.","Jazz":"Improvisation and jazz-funk.","House":"Dance-floor grooves and disco influences."}},
+ "R&B":{desc:"Rhythm, expressive vocals and an evolving blend of soul and pop.",artists:["Aaliyah","Sade","Frank Ocean"],links:{"Soul":"Vocal expression and harmonic traditions.","Pop":"Melody and production.","Hip-hop":"Rap collaborations and shared beats.","Blues":"Historical roots in rhythm and blues."}},
+ "Ambient":{desc:"Atmospheric music that emphasizes space, texture and mood.",artists:["Brian Eno","Stars of the Lid","Hiroshi Yoshimura"],links:{"Electronic":"Synthesized textures and sound design.","Classical":"Minimalism and slow development.","Indie":"Atmospheric songwriting and textures.","Jazz":"Open-ended improvisational soundscapes."}},
+ "Indie":{desc:"A wide spectrum of independently minded songwriting and production.",artists:["Beach House","The Strokes","Big Thief"],links:{"Rock":"Guitar-driven songwriting.","Pop":"Melodies and accessible song forms.","Ambient":"Dreamlike textures.","Folk":"Intimate writing and acoustic instruments."}},
+ "Punk":{desc:"Direct, energetic music associated with DIY culture and rebellion.",artists:["Ramones","The Clash","Dead Kennedys"],links:{"Rock":"Shared guitar-based roots.","Metal":"Aggressive riffs and faster tempos.","Indie":"DIY production and independent scenes.","Hip-hop":"Direct social commentary."}},
+ "Folk":{desc:"Storytelling, acoustic instruments and traditional musical influences.",artists:["Joni Mitchell","Nick Drake","Joan Baez"],links:{"Country":"Shared acoustic and storytelling traditions.","Indie":"Intimate acoustic songwriting.","Blues":"Folk traditions and expressive storytelling.","World":"Traditional music across cultures."}},
+ "Country":{desc:"Story-driven songs and distinctive acoustic and electric instrumentation.",artists:["Johnny Cash","Dolly Parton","Willie Nelson"],links:{"Folk":"Acoustic instruments and narrative songs.","Blues":"Shared American musical roots.","Rock":"Country rock and guitar traditions.","Pop":"Melodic crossover songwriting."}},
+ "Reggae":{desc:"Jamaican music known for offbeat rhythms and deep basslines.",artists:["Bob Marley","Burning Spear","Peter Tosh"],links:{"Hip-hop":"Sound-system culture and rhythmic vocal traditions.","Electronic":"Dub techniques and production.","Soul":"Expressive vocals and rhythmic influences.","World":"Global musical exchanges."}},
+ "Latin":{desc:"A diverse set of traditions from Latin America and its diaspora.",artists:["Celia Cruz","Rubén Blades","Buena Vista Social Club"],links:{"Jazz":"Afro-Cuban jazz and rhythmic crossovers.","Pop":"Latin pop and global crossover.","Funk":"Syncopation and dance rhythms.","World":"Regional traditions and cultural exchange."}},
+ "World":{desc:"A broad discovery category for diverse musical traditions from around the globe, not a single genre.",artists:["Fela Kuti","Ali Farka Touré","Ravi Shankar"],links:{"Folk":"Regional instruments and traditions.","Latin":"Shared cultural exchange and rhythmic variety.","Reggae":"Global diffusion of Jamaican music.","Jazz":"Improvisation and cross-cultural fusion."}},
+ "Gospel":{desc:"Spiritual music with expressive vocals and communal performance.",artists:["Mahalia Jackson","The Clark Sisters","Sister Rosetta Tharpe"],links:{"Soul":"Gospel vocal techniques informed soul music.","Blues":"Expressive phrasing and historical intersections.","R&B":"Vocal runs and harmonies.","Jazz":"Spiritual and improvisational traditions."}},
+ "House":{desc:"Electronic dance music with a steady four-on-the-floor pulse.",artists:["Frankie Knuckles","Larry Heard","Disclosure"],links:{"Electronic":"Synthesizers, sequencers and drum machines.","Funk":"Groove and disco-derived rhythms.","Soul":"Soulful house vocals.","Pop":"Dance production and crossover hits."}}
+};
+function selectGenre(name){
+ const g=genres[name];if(!g)return;
+ document.querySelectorAll(".genre").forEach(b=>{b.classList.toggle("active",b.textContent===name);b.setAttribute("aria-pressed",b.textContent===name)});
+ const map=$("map");map.replaceChildren();const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");map.append(svg);
+ const positions=[[24,24],[76,24],[76,76],[24,76]];
+ Object.keys(g.links).forEach((linked,i)=>{const [x,y]=positions[i];const line=document.createElementNS(svg.namespaceURI,"line");line.setAttribute("x1","50");line.setAttribute("y1","50");line.setAttribute("x2",x);line.setAttribute("y2",y);line.setAttribute("stroke","#85867c");line.setAttribute("stroke-width",".3");svg.append(line);node(linked,x,y,false)});
+ node(name,50,50,true);
+ function node(label,x,y,central){const b=document.createElement("button");b.className="node"+(central?" central":"");b.textContent=label;b.style.left=x+"%";b.style.top=y+"%";b.onclick=()=>selectGenre(label);map.append(b)}
+ const d=$("genre-detail");d.replaceChildren();const h=document.createElement("h3");h.textContent=name;const p=document.createElement("p");p.textContent=g.desc;d.append(h,p);const sub=document.createElement("div");sub.className="eyebrow";sub.textContent="Start listening";d.append(sub);const grid=document.createElement("div");grid.className="artist-grid";grid.append(...g.artists.map(artistLink));d.append(grid);
+ const title=document.createElement("div");title.className="eyebrow";title.textContent="Why they're connected";d.append(title);Object.entries(g.links).forEach(([genre,reason])=>{const row=document.createElement("p");row.className="genre-reason";const b=document.createElement("strong");b.textContent=genre;row.append(b,document.createTextNode(reason));d.append(row)});
+}
+Object.keys(genres).sort().forEach(name=>{const b=document.createElement("button");b.className="genre";b.textContent=name;b.onclick=()=>selectGenre(name);$("genre-list").append(b)});
+renderQuestion();selectGenre("Hip-hop");const shared=new URLSearchParams(location.search).get("profile");if(Object.hasOwn(profiles,shared))showProfile(shared);
+
+// Impronta: anelli organici divisi in sei zone. Ogni zona apre un profilo.
+function printElement(tag,attrs){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el}
+function ridgePoint(radius,angle,shape=0){
+ const warp=1+.075*Math.sin(angle*3+shape*.28)+.035*Math.cos(angle*5-radius*.07);
+ return [250+radius*Math.cos(angle)*warp+radius*.10*Math.sin(angle*2),208+radius*1.24*Math.sin(angle)*warp+radius*.075*Math.cos(angle*3)];
+}
+function ridgePath(radius,start,end,shape=0){
+ let d="";for(let i=0;i<=36;i++){const a=start+(end-start)*i/36;const [x,y]=ridgePoint(radius,a,shape);d+=(i?" L":"M")+x.toFixed(2)+" "+y.toFixed(2)}return d;
+}
+function makeProfilePrint(shape){
+ const svg=printElement("svg",{viewBox:"80 30 340 350","aria-hidden":"true"});
+ for(let ring=0;ring<15;ring++){const r=12+ring*8;const gap=.15+.03*Math.sin(ring+shape);svg.append(printElement("path",{d:ridgePath(r,gap+shape*.2,Math.PI*2-gap+shape*.2,shape),stroke:"#171817","stroke-width":"2.2","stroke-linecap":"round",fill:"none"}))}return svg;
+}
+const fingerprintKeys=Object.keys(profiles),printGroups=[];
+let selectedPrint=null;
+function previewFingerprint(key,selected=false){
+ const index=fingerprintKeys.indexOf(key);if(index<0)return;
+ printGroups.forEach((g,i)=>{g.classList.toggle("is-active",i===index);g.setAttribute("aria-pressed",selectedPrint===fingerprintKeys[i])});
+ const p=profiles[key];$("print-name").textContent=p.name;$("print-description").textContent=p.description;
+ if(selected){selectedPrint=key;printGroups.forEach((g,i)=>g.setAttribute("aria-pressed",fingerprintKeys[i]===key));$("print-artists").replaceChildren(...p.artists.slice(0,3).map(name=>{const a=document.createElement("a");a.href="https://open.spotify.com/search/"+encodeURIComponent(name);a.target="_blank";a.rel="noopener noreferrer";a.textContent=name+" ↗";return a}))}
+ else $("print-artists").replaceChildren();
+}
+function resetFingerprint(){
+ if(selectedPrint){previewFingerprint(selectedPrint,true);return}
+ printGroups.forEach(g=>g.classList.remove("is-active"));$("print-name").textContent="Six ways to listen.";$("print-description").textContent="Select a region of the fingerprint to uncover a musical identity.";$("print-artists").replaceChildren();
+}
+function renderFingerprint(){
+ const svg=$("hero-print");svg.replaceChildren();
+ fingerprintKeys.forEach((key,i)=>{
+ const start=-Math.PI/2+i*Math.PI/3,end=start+Math.PI/3;
+ const group=printElement("g",{class:"print-zone",role:"button",tabindex:"0","aria-label":profiles[key].name,"aria-pressed":"false"});
+ const wedge=printElement("path",{class:"zone-hit",d:"M250 208 L"+ridgePoint(151,start).join(" ")+" "+ridgePath(151,start,end).replace(/^M/,"L")+" L250 208 Z"});group.append(wedge);
+ for(let ring=0;ring<15;ring++){
+   const r=16+ring*8.15, gap=.018+.024*Math.abs(Math.sin(ring*.65+i));
+   group.append(printElement("path",{class:"ridge",d:ridgePath(r,start+gap,end-gap,0)}));
+ }
+ // Etichette allineate: i connettori terminano prima del testo, mai sopra le lettere.
+ const mid=(start+end)/2;const [dotX,dotY]=ridgePoint(145,mid);
+ const top=i===0||i===5,bottom=i===2||i===3;
+ const lx=i===1?432:i===4?68:dotX;
+ const ly=top?27:bottom?411:dotY+4;
+ const anchor=i===1?"start":i===4?"end":"middle";
+ const endX=i===1?lx-8:i===4?lx+8:lx;
+ const endY=top?ly+8:bottom?ly-18:dotY;
+ const label=printElement("text",{x:lx,y:ly,"text-anchor":anchor});label.textContent=profiles[key].name.replace("The ","");
+ const line=printElement("path",{d:"M"+dotX+" "+dotY+" L"+endX+" "+endY,stroke:"#b9b9af","stroke-width":"1.2",fill:"none","pointer-events":"none"});group.append(line);
+ group.append(printElement("circle",{class:"zone-ripple",cx:dotX,cy:dotY,r:8}));
+ group.append(printElement("circle",{class:"zone-dot",cx:dotX,cy:dotY,r:5.8}));group.append(label);
+ group.onpointerenter=()=>previewFingerprint(key);group.onpointerleave=resetFingerprint;group.onfocus=()=>previewFingerprint(key);group.onblur=resetFingerprint;group.onclick=()=>previewFingerprint(key,true);group.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();previewFingerprint(key,true)}};
+ svg.append(group);printGroups.push(group);
+ });
+}
+renderFingerprint();
+</script>
+</body>
+</html>
